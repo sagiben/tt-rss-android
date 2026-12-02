@@ -304,7 +304,7 @@ public class ArticleFragment extends androidx.fragment.app.Fragment {
             cssOverride += "body { text-align : justify; } ";
         }
 
-        cssOverride += " blockquote { border-left: 5px solid gray; padding-left: 10px; margin-left: 0; margin-right: 0; }";
+        cssOverride += " blockquote { border-inline-start: 5px solid gray; padding-inline-start: 10px; margin-inline: 0; }";
 
         ws.setDefaultFontSize(m_articleFontSize);
 

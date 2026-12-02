@@ -225,8 +225,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="0"
-                    android:paddingLeft="4dp"
-                    android:paddingRight="4dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
                     app:icon="@drawable/baseline_trending_flat_24" />
 
                 <com.google.android.material.button.MaterialButton
@@ -235,8 +235,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="0"
-                    android:paddingLeft="4dp"
-                    android:paddingRight="4dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
                     app:icon="@drawable/baseline_attachment_24" />
 
                 <com.google.android.material.button.MaterialButton
@@ -245,8 +245,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="0"
-                    android:paddingLeft="4dp"
-                    android:paddingRight="4dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
                     app:icon="@drawable/baseline_star_outline_24" />
 
                 <com.google.android.material.button.MaterialButton
@@ -255,8 +255,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="0"
-                    android:paddingLeft="4dp"
-                    android:paddingRight="4dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
                     app:icon="@drawable/rss" />
 
                 <com.google.android.material.button.MaterialButton
@@ -265,8 +265,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="0"
-                    android:paddingLeft="4dp"
-                    android:paddingRight="4dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
                     app:icon="@drawable/baseline_more_vert_24" />
             </LinearLayout>
         </TableRow>

@@ -13,8 +13,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:descendantFocusability="blocksDescendants"
-        android:paddingLeft="8dp"
-        android:paddingRight="8dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
         android:paddingTop="8dp"
         android:paddingBottom="8dp"
         android:baselineAligned="true"
@@ -64,7 +64,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="0"
             android:background="@null"
-            android:paddingLeft="8dp"
+            android:paddingStart="8dp"
             android:visibility="gone"
             android:src="?ic_dots_vertical" /> -->
 
