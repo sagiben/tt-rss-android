@@ -1,6 +1,8 @@
 name: Build Debug APK
 
 on:
+  pull_request:
+    branches: [master]
   push:
     branches: [master]
     paths-ignore:
@@ -22,6 +24,8 @@ concurrency:
 
 jobs:
   build:
+    # Signing secrets are only available to PR branches in this repository.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
 
     steps:
