@@ -1190,12 +1190,14 @@ public class OnlineActivity extends CommonActivity {
                 // TODO we probably shouldn't do this all the time
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && m_prefs.getBoolean("enable_icon_tinting", true)) {
                     TypedValue tvTertiary = new TypedValue();
-                    getTheme().resolveAttribute(R.attr.colorTertiary, tvTertiary, true);
+                    getTheme().resolveAttribute(isPersonalTheme(m_prefs.getString("theme", THEME_DEFAULT))
+                            ? R.attr.appToolbarForeground : R.attr.colorTertiary, tvTertiary, true);
 
                     ColorStateList colorStateTertiary = ColorStateList.valueOf(ContextCompat.getColor(this, tvTertiary.resourceId));
 
                     TypedValue tvNormal = new TypedValue();
-                    getTheme().resolveAttribute(R.attr.colorControlNormal, tvNormal, true);
+                    getTheme().resolveAttribute(isPersonalTheme(m_prefs.getString("theme", THEME_DEFAULT))
+                            ? R.attr.appToolbarForeground : R.attr.colorControlNormal, tvNormal, true);
 
                     ColorStateList colorStateNormal = ColorStateList.valueOf(ContextCompat.getColor(this, tvNormal.resourceId));
 

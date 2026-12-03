@@ -62,7 +62,10 @@ public class PreferencesFragment extends PreferenceFragmentCompat {
             return false;
         });
 
-        findPreference("enable_dynamic_colors").setEnabled(DynamicColors.isDynamicColorAvailable());
+        boolean personalTheme = CommonActivity.isPersonalTheme(prefs.getString("theme", CommonActivity.THEME_DEFAULT));
+        Preference dynamicColors = findPreference("enable_dynamic_colors");
+        dynamicColors.setEnabled(DynamicColors.isDynamicColorAvailable() && !personalTheme);
+        dynamicColors.setSummary(personalTheme ? R.string.dynamic_colors_personal_theme_summary : R.string.enable_dynamic_colors_summary);
 
         findPreference("network_settings").setOnPreferenceClickListener(preference -> {
             getActivity().getSupportFragmentManager()
