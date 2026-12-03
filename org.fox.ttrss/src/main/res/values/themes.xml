@@ -1,8 +1,42 @@
 <resources>
     <style name="AppTheme.Dynamic" parent="Theme.Material3.DynamicColors.DayNight.NoActionBar">
+        <item name="feedSelectedBackground">@color/selected_feed_background</item>
+        <item name="feedSelectedForeground">?attr/colorOnSurface</item>
+        <item name="feedUnreadColor">?attr/colorTertiary</item>
+        <item name="feedSelectedUnreadColor">?attr/colorOnSurface</item>
+        <item name="feedSelectedIconColor">?attr/colorOnSurface</item>
+        <item name="feedSelectedAccentColor">?attr/colorPrimary</item>
+        <item name="feedSelectionIndicatorWidth">0dp</item>
+        <item name="emphasizeSelectedFeed">false</item>
+        <item name="feedListBackground">?attr/colorSurfaceContainer</item>
+        <item name="appToolbarBackground">?attr/colorSurface</item>
+        <item name="appToolbarForeground">?attr/colorOnSurface</item>
+        <item name="appToolbarTheme">@style/ThemeOverlay.Ttrss.Toolbar</item>
+        <item name="appFabBackground">?attr/colorPrimaryContainer</item>
+        <item name="appFabForeground">?attr/colorOnPrimaryContainer</item>
+        <item name="appBottomBarBackground">?attr/colorSurfaceContainerHigh</item>
+        <item name="articleReadingBackground">?attr/colorSurfaceContainer</item>
+
     </style>
 
     <style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="feedSelectedBackground">@color/selected_feed_background</item>
+        <item name="feedSelectedForeground">?attr/colorOnSurface</item>
+        <item name="feedUnreadColor">?attr/colorTertiary</item>
+        <item name="feedSelectedUnreadColor">?attr/colorOnSurface</item>
+        <item name="feedSelectedIconColor">?attr/colorOnSurface</item>
+        <item name="feedSelectedAccentColor">?attr/colorPrimary</item>
+        <item name="feedSelectionIndicatorWidth">0dp</item>
+        <item name="emphasizeSelectedFeed">false</item>
+        <item name="feedListBackground">?attr/colorSurfaceContainer</item>
+        <item name="appToolbarBackground">?attr/colorSurface</item>
+        <item name="appToolbarForeground">?attr/colorOnSurface</item>
+        <item name="appToolbarTheme">@style/ThemeOverlay.Ttrss.Toolbar</item>
+        <item name="appFabBackground">?attr/colorPrimaryContainer</item>
+        <item name="appFabForeground">?attr/colorOnPrimaryContainer</item>
+        <item name="appBottomBarBackground">?attr/colorSurfaceContainerHigh</item>
+        <item name="articleReadingBackground">?attr/colorSurfaceContainer</item>
+
         <item name="windowActionModeOverlay">true</item>
         <item name="preferenceTheme">@style/AppPreferenceThemeOverlay</item>
 

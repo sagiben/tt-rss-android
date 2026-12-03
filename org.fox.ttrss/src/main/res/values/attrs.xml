@@ -1,3 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <attr name="feedSelectedBackground" format="color" />
+    <attr name="feedSelectedForeground" format="color" />
+    <attr name="feedUnreadColor" format="color" />
+    <attr name="feedSelectedUnreadColor" format="color" />
+    <attr name="feedSelectedIconColor" format="color" />
+    <attr name="feedSelectedAccentColor" format="color" />
+    <attr name="feedSelectionIndicatorWidth" format="dimension" />
+    <attr name="emphasizeSelectedFeed" format="boolean" />
+    <attr name="feedListBackground" format="color" />
+    <attr name="appToolbarBackground" format="color" />
+    <attr name="appToolbarForeground" format="color" />
+    <attr name="appToolbarTheme" format="reference" />
+    <attr name="appBottomBarBackground" format="color" />
+    <attr name="articleReadingBackground" format="color" />
+    <attr name="appFabBackground" format="color" />
+    <attr name="appFabForeground" format="color" />
 </resources>

@@ -11,6 +11,8 @@
         android:layout_height="match_parent">
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
+            app:backgroundTint="?attr/appFabBackground"
+            app:tint="?attr/appFabForeground"
             android:id="@+id/master_fab"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -47,6 +49,7 @@
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
     <com.google.android.material.navigation.NavigationView
+            android:background="?attr/feedListBackground"
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:id="@+id/modal_navigation_view"
         android:layout_width="300dp"

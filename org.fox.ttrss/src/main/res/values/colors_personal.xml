@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper_blue_primary">#1E4F73</color>
+    <color name="paper_blue_toolbar">#245A81</color>
+    <color name="paper_blue_background">#F6F8FA</color>
+    <color name="paper_blue_surface">#FFFFFF</color>
+    <color name="paper_blue_drawer">#EEF2F6</color>
+    <color name="paper_blue_selected">#D5E5F2</color>
+    <color name="paper_blue_selected_text">#173C59</color>
+    <color name="paper_blue_text">#202B36</color>
+    <color name="paper_blue_secondary">#465866</color>
+    <color name="paper_blue_counter">#465866</color>
+    <color name="paper_blue_accent">#245A81</color>
+    <color name="paper_blue_outline">#687B89</color>
+    <color name="paper_blue_divider">#BBC9D5</color>
+    <color name="paper_blue_error">#A72D24</color>
+    <color name="fox_classic_primary">#1E638B</color>
+    <color name="fox_classic_toolbar">#216D96</color>
+    <color name="fox_classic_background">#F0F0F0</color>
+    <color name="fox_classic_surface">#FFFFFF</color>
+    <color name="fox_classic_drawer">#E0E0E0</color>
+    <color name="fox_classic_selected">#D2E4EF</color>
+    <color name="fox_classic_selected_text">#142E3D</color>
+    <color name="fox_classic_text">#000000</color>
+    <color name="fox_classic_secondary">#323232</color>
+    <color name="fox_classic_counter">#555555</color>
+    <color name="fox_classic_accent">#C43C0C</color>
+    <color name="fox_classic_outline">#737A7E</color>
+    <color name="fox_classic_divider">#B8BEC2</color>
+    <color name="fox_classic_error">#A72D24</color>
+</resources>

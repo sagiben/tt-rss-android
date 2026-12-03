@@ -36,6 +36,7 @@
             android:defaultValue="THEME_FOLLOW_DEVICE"
             android:entries="@array/pref_theme_names"
             android:entryValues="@array/pref_theme_values"
+            app:useSimpleSummaryProvider="true"
             android:key="theme"
             android:title="@string/pref_theme" />
 

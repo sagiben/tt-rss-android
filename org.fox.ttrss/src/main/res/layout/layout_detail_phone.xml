@@ -39,7 +39,8 @@
 
     <com.google.android.material.bottomappbar.BottomAppBar
         android:id="@+id/detail_bottom_appbar"
-        app:backgroundTint="?colorSurfaceContainerHigh"
+        android:theme="?attr/appToolbarTheme"
+                app:backgroundTint="?attr/appBottomBarBackground"
         android:layout_width="match_parent"
         android:layout_height="?actionBarSize"
         android:layout_gravity="bottom"
@@ -54,10 +55,12 @@
         android:elevation="8dp"
         android:gravity="center_vertical"
         android:textAppearance="?attr/textAppearanceLabelLarge"
-        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textColor="?attr/appToolbarForeground"
         android:visibility="gone" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
+            app:backgroundTint="?attr/appFabBackground"
+            app:tint="?attr/appFabForeground"
         android:id="@+id/detail_fab"
         android:layout_gravity="end|bottom"
         android:layout_marginEnd="16dp"

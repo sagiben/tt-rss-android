@@ -15,6 +15,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -26,6 +27,7 @@ import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.DisplayMetrics;
 import android.util.Log;
+import android.view.Menu;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.CheckBox;
@@ -41,12 +43,14 @@ import androidx.browser.customtabs.CustomTabsIntent;
 import androidx.browser.customtabs.CustomTabsServiceConnection;
 import androidx.browser.customtabs.CustomTabsSession;
 import androidx.core.content.FileProvider;
+import androidx.core.view.MenuItemCompat;
 import androidx.preference.PreferenceManager;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 
@@ -202,6 +206,9 @@ public class CommonActivity extends AppCompatActivity implements SharedPreferenc
 
     @Override
     public void onDestroy() {
+        if (m_prefs != null) {
+            m_prefs.unregisterOnSharedPreferenceChangeListener(this);
+        }
 
         if (m_customTabServiceConnection != null) {
             unbindService(m_customTabServiceConnection);
@@ -286,6 +293,10 @@ public class CommonActivity extends AppCompatActivity implements SharedPreferenc
                 .show();
     }
 
+    static boolean isPersonalTheme(String theme) {
+        return "THEME_PAPER_BLUE".equals(theme) || "THEME_FOX_CLASSIC".equals(theme);
+    }
+
     protected void setAppTheme(SharedPreferences prefs) {
         String theme = prefs.getString("theme", CommonActivity.THEME_DEFAULT);
 
@@ -293,13 +304,17 @@ public class CommonActivity extends AppCompatActivity implements SharedPreferenc
 
         if ("THEME_DARK".equals(theme)) {
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-        } else if ("THEME_LIGHT".equals(theme)) {
+        } else if ("THEME_LIGHT".equals(theme) || isPersonalTheme(theme)) {
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         } else {
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
         }
 
-        if (prefs.getBoolean("enable_dynamic_colors", false))
+        if ("THEME_PAPER_BLUE".equals(theme))
+            setTheme(R.style.AppTheme_PaperBlue);
+        else if ("THEME_FOX_CLASSIC".equals(theme))
+            setTheme(R.style.AppTheme_FoxClassic);
+        else if (prefs.getBoolean("enable_dynamic_colors", false))
             setTheme(R.style.AppTheme_Dynamic);
         else
             setTheme(R.style.AppTheme);
@@ -309,15 +324,28 @@ public class CommonActivity extends AppCompatActivity implements SharedPreferenc
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
         Log.d(TAG, "onSharedPreferenceChanged:" + key);
 
-        if ("theme".equals(key)) {
-            setAppTheme(sharedPreferences);
+        if ("theme".equals(key) || "enable_dynamic_colors".equals(key)) {
+            recreate();
+            return;
         }
 
-        String[] filter = new String[]{"headline_mode", "enable_dynamic_colors", "enable_cats", "widget_update_interval",
+        String[] filter = new String[]{"headline_mode", "enable_cats", "widget_update_interval",
                 "headlines_swipe_to_dismiss", "headlines_mark_read_scroll", "headlines_request_size",
                 "force_phone_layout", "open_on_startup", "window_secure_mode", "enable_icon_tinting"};
 
-        m_needRestart = Arrays.asList(filter).contains(key);
+        m_needRestart = m_needRestart || Arrays.asList(filter).contains(key);
+    }
+
+    @Override
+    public boolean onPrepareOptionsMenu(Menu menu) {
+        boolean result = super.onPrepareOptionsMenu(menu);
+        if (m_prefs != null && isPersonalTheme(m_prefs.getString("theme", THEME_DEFAULT))) {
+            int color = MaterialColors.getColor(this, R.attr.appToolbarForeground, 0);
+            for (int i = 0; i < menu.size(); i++) {
+                MenuItemCompat.setIconTintList(menu.getItem(i), ColorStateList.valueOf(color));
+            }
+        }
+        return result;
     }
 
     private CustomTabsSession getCustomTabSession() {

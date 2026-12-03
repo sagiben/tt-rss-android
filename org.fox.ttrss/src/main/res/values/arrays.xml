@@ -3,11 +3,15 @@
         <item>@string/theme_follow_device</item>
         <item>@string/theme_light</item>
         <item>@string/theme_dark</item>
+        <item>@string/theme_paper_blue</item>
+        <item>@string/theme_fox_classic</item>
     </string-array>
     <string-array name="pref_theme_values" translatable="false">
         <item>THEME_FOLLOW_DEVICE</item>
         <item>THEME_LIGHT</item>
         <item>THEME_DARK</item>
+        <item>THEME_PAPER_BLUE</item>
+        <item>THEME_FOX_CLASSIC</item>
     </string-array>
     <string-array name="headline_mode_names">
         <item>@string/headline_display_mode_default</item>

@@ -21,6 +21,7 @@
         </FrameLayout>
 
         <com.google.android.material.navigation.NavigationView
+            android:background="?attr/feedListBackground"
             android:id="@+id/navigation_view"
             android:layout_width="300dp"
             app:shapeAppearance="@style/ShapeAppearanceFeedsTablet"
@@ -61,6 +62,8 @@
                 app:layout_behavior="org.fox.ttrss.util.FabAwareScrollingViewBehavior" />
 
             <com.google.android.material.floatingactionbutton.FloatingActionButton
+            app:backgroundTint="?attr/appFabBackground"
+            app:tint="?attr/appFabForeground"
                 android:id="@+id/master_fab"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

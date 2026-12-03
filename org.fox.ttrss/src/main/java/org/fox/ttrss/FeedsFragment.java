@@ -5,7 +5,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
-import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.util.Log;
@@ -21,7 +20,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 import androidx.core.os.BundleCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
@@ -33,6 +31,7 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
@@ -386,18 +385,23 @@ public class FeedsFragment extends Fragment implements OnSharedPreferenceChangeL
             if (holder.title != null) {
                 holder.title.setText(feed.title);
 
-                if (feed.always_open_headlines || (!feed.is_cat && feed.id == -4)) {
+                boolean selected = getItemViewType(position) == VIEW_SELECTED;
+                TypedValue selectionStyle = new TypedValue();
+                boolean emphasizeSelection = selected
+                        && m_activity.getTheme().resolveAttribute(R.attr.emphasizeSelectedFeed, selectionStyle, true)
+                        && selectionStyle.data != 0;
+
+                if (emphasizeSelection || feed.always_open_headlines || (!feed.is_cat && feed.id == -4)) {
                     holder.title.setTypeface(null, Typeface.BOLD);
                 } else {
                     holder.title.setTypeface(null, Typeface.NORMAL);
                 }
 
-                TypedValue tv = new TypedValue();
-                m_activity.getTheme().resolveAttribute(feed.last_error.isEmpty() ? R.attr.colorOnSurface : R.attr.colorError, tv, true);
+                int colorAttr = !feed.last_error.isEmpty() ? R.attr.colorError
+                        : selected ? R.attr.feedSelectedForeground : R.attr.colorOnSurface;
+                holder.title.setTextColor(MaterialColors.getColor(m_activity, colorAttr, 0));
 
-                holder.title.setTextColor(ColorStateList.valueOf(ContextCompat.getColor(m_activity, tv.resourceId)));
-
-                holder.title.setAlpha(feed.update_interval == -1 ? 0.5f : 1f);
+                holder.title.setAlpha(!emphasizeSelection && feed.update_interval == -1 ? 0.5f : 1f);
             }
 
             if (holder.unreadCounter != null) {
